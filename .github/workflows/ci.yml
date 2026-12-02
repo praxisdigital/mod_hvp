@@ -21,8 +21,5 @@ permissions:
 
 jobs:
   ci:
-    uses: praxisdigital/moodle-test-action/.github/workflows/ci.yml@mma_GH-behatWithSubmoduels
+    uses: praxisdigital/moodle-test-action/.github/workflows/ci.yml@master
     secrets: inherit
-    with:
-      action_ref: 'mma_GH-behatWithSubmoduels'
-      behat_on_pull_request: 'true'

@@ -28,6 +28,9 @@ use PHPUnit\Framework\Attributes\CoversFunction;
  *
  * @package    mod_hvp
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \mod_hvp\editor_ajax
+ * @covers     \mod_hvp\view_assets
+ * @covers     ::hvp_supports
  */
 #[CoversClass(editor_ajax::class)]
 #[CoversClass(view_assets::class)]
@@ -76,6 +79,22 @@ final class hvp_regression_test extends \advanced_testcase {
 
         $this->assertArrayHasKey('H5P.RegressionTest', $icons);
         $this->assertSame($expected, $icons['H5P.RegressionTest']);
+    }
+
+    /** Tests that existing callers can validate content using the public method. */
+    public function test_validatecontent_remains_available(): void {
+        $reflection = new \ReflectionClass(view_assets::class);
+        $view = $reflection->newInstanceWithoutConstructor();
+        $content = $reflection->getProperty('content');
+        $content->setAccessible(true);
+        $content->setValue($view, ['id' => 1]);
+
+        $this->assertNull($view->validatecontent());
+
+        $content->setValue($view, null);
+        $this->expectException(\moodle_exception::class);
+        $this->expectExceptionMessage(get_string('invalidhvp', 'mod_hvp'));
+        $view->validatecontent();
     }
 
     /** Tests that a missing activity is rejected before assets are loaded. */

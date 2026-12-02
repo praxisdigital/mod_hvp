@@ -24,8 +24,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->version   = 2026112400; // Original plugin from 2026012200
-$plugin->requires  = 2013051403;
+$plugin->requires  = 2024100700; // Moodle 4.5.
+$plugin->supported = [405, 503];
 $plugin->cron      = 0;
 $plugin->component = 'mod_hvp';
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '1.27.3';
+$plugin->release   = '1.27.4';

@@ -50,9 +50,7 @@ class view_assets {
         $this->course      = $course;
         $this->core        = framework::instance();
         $this->content     = $this->core->loadContent($cm->instance);
-        if ($this->content === null) {
-            throw new \moodle_exception('invalidhvp', 'mod_hvp');
-        }
+        $this->validatecontent();
 
         $this->settings    = hvp_get_core_assets(\context_module::instance($cm->id));
         $this->jsrequires  = [];
@@ -338,6 +336,20 @@ class view_assets {
                  " title=\"{$title}\">" .
                  "</iframe>" .
                  "</div>";
+        }
+    }
+
+    /**
+     * Checks whether content is valid.
+     *
+     * Content is already checked during construction; this method remains available for existing callers.
+     *
+     * @deprecated Content is validated automatically during construction.
+     * @throws \moodle_exception If the content is missing.
+     */
+    public function validatecontent() {
+        if ($this->content === null) {
+            throw new \moodle_exception('invalidhvp', 'mod_hvp');
         }
     }
 
